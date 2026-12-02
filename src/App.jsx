@@ -19,9 +19,9 @@ export default function App() {
   messagesRef.current = messages
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/health')
-      .then((r) => r.json())
-      .then((d) => setAiConnected(d.status === 'ok'))
+    fetch('/api/health')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setAiConnected(d?.status === 'ok'))
       .catch(() => setAiConnected(false))
   }, [])
 

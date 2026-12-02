@@ -6,7 +6,7 @@ export class NotConnectedError extends Error {
   }
 }
 
-const BACKEND_CHAT_URL = 'http://localhost:5000/api/chat'
+const BACKEND_CHAT_URL = '/api/chat'
 
 /**
  * @param {{ message: string, language: 'en' | 'ta', history: Array<{role: string, text: string}> }} input
@@ -41,7 +41,7 @@ export async function askLuffy({ message, language, history }) {
       error.message?.includes('NetworkError') ||
       error.message?.includes('Failed to fetch')
     ) {
-      throw new NotConnectedError('Could not connect to backend server at http://localhost:5000.')
+      throw new NotConnectedError('Could not connect to backend server.')
     }
     throw error
   }
